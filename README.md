@@ -3,6 +3,12 @@
 An end-to-end advertising analytics project using DuckDB, Python,
 Streamlit and Plotly.
 
+## Live dashboard
+
+[Open the Tomato Boost Ads dashboard]([PASTE_YOUR_STREAMLIT_URL_HERE](https://tomato-boost-ads-mwfzxehxcevud4wnagbmir.streamlit.app/))
+
+The dashboard uses synthetic demo data.
+
 ## What it does
 - Tracks ad spend, CTR, delivered GMV and attributed ROAS.
 - Compares city performance and provides a restaurant-owner view.
