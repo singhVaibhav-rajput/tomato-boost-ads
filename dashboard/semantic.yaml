@@ -1,0 +1,30 @@
+project: Tomato Boost Ads
+database: DuckDB
+
+metrics:
+  ad_spend:
+    description: Sum of valid ad click costs in INR.
+  ctr:
+    description: Valid clicks divided by impressions, multiplied by 100.
+  gmv:
+    description: Item value of delivered orders in INR.
+  attributed_revenue:
+    description: >
+      Delivered order item value for orders placed within 7 days
+      after a click by the same customer at the same restaurant.
+      Count each order only once.
+  attributed_roas:
+    description: Attributed revenue divided by ad spend.
+    zero_denominator: null
+
+dimensions:
+  city: mart.dim_restaurants.city
+  cuisine: mart.dim_restaurants.cuisine
+  restaurant: mart.dim_restaurants.name
+  date: mart.dim_date.date_key
+
+rules:
+  - Use read-only queries.
+  - Use delivered orders for GMV and attributed revenue.
+  - Do not treat attributed ROAS as incremental ROAS.
+  - Aggregate facts separately before joining to avoid double counting.
