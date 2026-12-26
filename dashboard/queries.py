@@ -1,10 +1,10 @@
 import duckdb
 import os
-
+from pathlib import Path
 
 DB_PATH = os.environ.get(
     "TOMATO_DB_PATH",
-    r"C:\tomato_boost_project\database\tomato_boost.duckdb"
+    str(Path(__file__).resolve().parent.parent / "demo.duckdb"),
 )
 
 
